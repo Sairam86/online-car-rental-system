@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ecf0f1;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .register-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #2ecc71; }
+    .link { text-align: center; margin-top: 10px; }
+    .link a { color: #f39c12; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="register-box">
+    <h2>Register</h2>
+    <form method="POST" action="register.php" onsubmit="return validateForm()">
+      <label>Full Name</label>
+      <input type="text" name="fullname" id="fullname" 
+             pattern="[A-Za-z\s]+" 
+             title="Full name should contain only letters and spaces"
+             required>
+
+      <label>Email</label>
+      <input type="email" name="email" id="email" 
+             title="Email must be a valid Gmail address (example@gmail.com)"
+             required>
+
+      <label>Password</label>
+      <input type="password" name="password1" required>
+
+      <label>Confirm Password</label>
+      <input type="password" name="confirm_password1" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="link">
+      <p>Already have an account? <a href="ind.html">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      // Validate full name (only letters & spaces)
+      const nameRegex = /^[A-Za-z\s]+$/;
+      if (!nameRegex.test(fullname)) {
+        alert('Full name should contain only letters and spaces.');
+        return false;
+      }
+
+      // Validate Gmail address (must be valid and end with @gmail.com)
+      const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      if (!gmailRegex.test(email)) {
+        alert('Please enter a valid Gmail address (e.g., example@gmail.com).');
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</body>
+</html>
